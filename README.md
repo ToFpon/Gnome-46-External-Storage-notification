@@ -24,7 +24,8 @@ file manager** — Nautilus, Odysseus, or whatever you chose.
 - Internal partitions you open by hand and network shares are ignored.
 - **No udev rule, no root, no polling**: a single Python script listening to GIO (`Gio.VolumeMonitor`,
   the same source Nautilus uses). Only dependency: `python3-gi`, already on every GNOME desktop.
-- French, English and German messages (system language).
+- French, English and German: notification, button and installer follow your session language
+  (`LANGUAGE`, then `LC_MESSAGES` / `LANG`, like any GNOME application); other languages get English.
 
 ## 🛠️ Installation
 
@@ -69,7 +70,8 @@ de fichiers par défaut** — Nautilus, Odysseus, ou celui que tu as choisi.
 - **Ni règle udev, ni root, ni scrutation** : un seul script Python à l'écoute de GIO
   (`Gio.VolumeMonitor`, la même source que Nautilus). Seule dépendance : `python3-gi`, présent sur
   tout bureau GNOME.
-- Messages en français, anglais et allemand (langue du système).
+- Français, anglais et allemand : notification, bouton et installeur suivent la langue de ta session
+  (`LANGUAGE`, puis `LC_MESSAGES` / `LANG`, comme toute application GNOME) ; les autres langues ont l'anglais.
 
 ## 🛠️ Installation
 

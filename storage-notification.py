@@ -23,19 +23,37 @@ import gi
 gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
-APP_NAME = "Stockage externe"
 SOUND = "/usr/share/sounds/zorin/stereo/device-added.oga"     # son de Zorin, s'il existe
 TIMEOUT_MS = 10000      # délai d'effacement : GNOME Shell l'ignore, d'autres bureaux le suivent
 
-_LANG = (locale.getlocale()[0] or os.environ.get("LANG", "")).lower()
-FR = _LANG.startswith("fr")
-DE = _LANG.startswith("de")
+
+def ui_language() -> str:
+    """« fr », « de » ou « en », dans l'ordre de gettext : LANGUAGE (liste « de:en », seulement si la locale
+    n'est pas C), LC_ALL, LC_MESSAGES, LANG. Ainsi un système en anglais avec des formats français (LANG=en_US,
+    LC_TIME=fr_FR…) reste en anglais, et LANGUAGE choisi dans GNOME passe avant LANG."""
+    env = os.environ
+    base = env.get("LC_ALL") or env.get("LC_MESSAGES") or env.get("LANG") or ""
+    candidates = []
+    if base and base.split(".")[0] not in ("C", "POSIX"):
+        candidates += env.get("LANGUAGE", "").split(":")
+    candidates.append(base)
+    if not base:            # rien dans l'environnement : la locale du processus
+        candidates.append(locale.getlocale()[0] or "")
+    for c in candidates:
+        code = c.strip().lower()[:2]
+        if code in ("fr", "de", "en"):
+            return code
+    return "en"
+
+
+LANG = ui_language()
 
 
 def _(fr: str, en: str, de: str) -> str:
-    return fr if FR else de if DE else en
+    return {"fr": fr, "de": de}.get(LANG, en)
 
 
+APP_NAME = _("Stockage externe", "External storage", "Externer Speicher")
 TITLE = _("Stockage externe connecté", "External storage connected", "Externer Speicher verbunden")
 OPEN = _("Ouvrir", "Open", "Öffnen")
 
@@ -108,7 +126,7 @@ class Notifier:
         try:
             nid = bus.call_finish(res).unpack()[0]
         except GLib.Error as e:
-            print("storage-notification : notification impossible :", e.message, file=sys.stderr)
+            print(_("storage-notification : notification impossible :", "storage-notification: cannot notify:", "storage-notification: Benachrichtigung nicht möglich:"), e.message, file=sys.stderr)
             return
         self.targets[nid] = uri
 
@@ -120,7 +138,7 @@ class Notifier:
                 # gestionnaire de fichiers PAR DÉFAUT (inode/directory) : Nautilus, Odysseus…
                 Gio.AppInfo.launch_default_for_uri(uri, None)
             except GLib.Error as e:
-                print("storage-notification : ouverture impossible :", e.message, file=sys.stderr)
+                print(_("storage-notification : ouverture impossible :", "storage-notification: cannot open:", "storage-notification: Öffnen nicht möglich:"), e.message, file=sys.stderr)
 
     def _on_closed(self, _bus, _sender, _path, _iface, _signal, params):
         nid, _reason = params.unpack()

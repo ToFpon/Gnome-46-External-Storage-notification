@@ -1,5 +1,5 @@
 [Unit]
-Description=Notification au branchement d'un stockage externe (clé, disque, carte SD, téléphone)
+Description=Notification when external storage is plugged in (USB key, drive, SD card, phone)
 PartOf=graphical-session.target
 After=graphical-session.target
 
