@@ -20,6 +20,11 @@ file manager** — Nautilus, Odysseus, or whatever you chose.
 - **Notified once the device is mounted**, with its name and model (e.g. "SANDISK (SanDisk Cruzer Blade)").
 - **The device's own icon** (USB key, drive, SD card, phone…), as GNOME shows it.
 - **Open** button: the default file manager (`inode/directory`), not hard-wired to Nautilus.
+- **Scan** button, only if [ClamAV](https://www.clamav.net) is installed: opens
+  [Moly](https://github.com/ToFpon/Moly) on the device if it is there (progress, quarantine), otherwise runs
+  `clamscan` in the background and shows a second notification with the result ("No threats on …" or the files
+  found). Without ClamAV, only **Open**, as before. Not offered for phones and cameras (reading them in full
+  takes hours). Checked at every plug-in: installing or removing ClamAV / Moly needs no restart.
 - **Phones and cameras** (MTP, PTP, iPhone) included.
 - Internal partitions you open by hand and network shares are ignored.
 - **No udev rule, no root, no polling**: a single Python script listening to GIO (`Gio.VolumeMonitor`,
@@ -65,6 +70,12 @@ de fichiers par défaut** — Nautilus, Odysseus, ou celui que tu as choisi.
 - **Notification une fois le support monté**, avec son nom et son modèle (ex. « SANDISK (SanDisk Cruzer Blade) »).
 - **L'icône du support** (clé, disque, carte SD, téléphone…), celle que montre GNOME.
 - Bouton **Ouvrir** : le gestionnaire de fichiers par défaut (`inode/directory`), plus seulement Nautilus.
+- Bouton **Analyser**, seulement si [ClamAV](https://www.clamav.net) est installé : ouvre
+  [Moly](https://github.com/ToFpon/Moly) sur le support s'il est là (progression, quarantaine), sinon lance
+  `clamscan` en fond et montre une seconde notification avec le résultat (« Aucune menace sur … » ou les fichiers
+  trouvés). Sans ClamAV, seulement **Ouvrir**, comme avant. Pas pour les téléphones et appareils photo (les lire en
+  entier prendrait des heures). Vérifié à chaque branchement : installer ou retirer ClamAV / Moly ne demande aucun
+  redémarrage.
 - **Téléphones et appareils photo** (MTP, PTP, iPhone) compris.
 - Les partitions internes ouvertes à la main et les partages réseau sont ignorés.
 - **Ni règle udev, ni root, ni scrutation** : un seul script Python à l'écoute de GIO
